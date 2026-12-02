@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import OfferCards from '../components/OfferCards.astro';
+import { offers, site } from '../data/site';
+const services = offers.map((o) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: o.name,
+  description: o.summary,
+  provider: { '@type': 'Person', name: site.name, url: site.url },
+  areaServed: 'US',
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'USD',
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: o.priceValue, priceCurrency: 'USD' },
+  },
+}));
+---
+<Base title="Services" description="Fixed-scope architecture reviews, AI agent build sprints, Stellar integrations and owned growth stack setups, with starting prices." jsonLd={services}>
+  <section class="section">
+    <p class="section-eyebrow">Services</p>
+    <h1>Fixed scope, fixed price, written results.</h1>
+    <p class="lede">
+      Every engagement starts with a free 30-minute call and a one-page proposal. Prices below are
+      starting points; the proposal gives you the exact number before any work begins.
+    </p>
+    <OfferCards linkTo="anchor" />
+  </section>
+
+  {offers.map((o) => (
+    <section class="offer-detail" id={o.id}>
+      <p class="section-eyebrow">{o.duration}</p>
+      <h2>{o.name}</h2>
+      <p class="offer-price">{o.price}</p>
+      <p>{o.summary}</p>
+      <div class="offer-cols">
+        <div>
+          <h3>A good fit if you have</h3>
+          <ul>{o.forWho.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div>
+          <h3>What you get</h3>
+          <ul>{o.youGet.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      {o.notIncluded && <p class="note"><strong>Not included:</strong> {o.notIncluded}</p>}
+      <div class="contact-row">
+        <a class="btn btn-primary" href={`/contact/?offer=${o.id}`}>Book a call about this</a>
+        <a class="btn btn-ghost" href={`/contact/?offer=${o.id}&type=proposal`}>Request a proposal</a>
+      </div>
+    </section>
+  ))}
+
+  <section class="offer-detail">
+    <h2>Something else?</h2>
+    <p>
+      If your problem doesn't fit one of these, tell me about it anyway. I also take longer
+      engagements as a fractional architect or senior .NET and PostgreSQL engineer.
+    </p>
+    <div class="contact-row"><a class="btn btn-primary" href="/contact/">Get in touch</a></div>
+  </section>
+</Base>

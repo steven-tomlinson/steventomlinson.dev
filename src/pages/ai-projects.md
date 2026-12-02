@@ -1,7 +1,6 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: "Ongoing Projects & Research"
-permalink: /ai-projects.html
 ---
 ## Overview
 

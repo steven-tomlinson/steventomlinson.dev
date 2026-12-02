@@ -1,0 +1,15 @@
+---
+import { offers } from '../data/site';
+interface Props { linkTo?: 'services' | 'anchor' }
+const { linkTo = 'services' } = Astro.props;
+---
+<div class="offer-grid">
+  {offers.map((o) => (
+    <div class="card">
+      <h3>{o.name}</h3>
+      <p class="offer-price">{o.price} <span class="dur">· {o.duration}</span></p>
+      <p>{o.summary}</p>
+      <a class="offer-link" href={linkTo === 'anchor' ? `#${o.id}` : `/services/#${o.id}`}>What's included →</a>
+    </div>
+  ))}
+</div>

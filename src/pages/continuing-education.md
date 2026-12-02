@@ -1,9 +1,7 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: "Continuing Education"
-permalink: /continuing-education.html
 ---
-## Continuing Education
 
 Ongoing education is a professional obligation, not a career reset.
 

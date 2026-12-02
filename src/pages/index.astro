@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import OfferCards from '../components/OfferCards.astro';
+import heroSvg from '../components/hero-architecture.svg?raw';
+import { site, experienceLine, liveWork } from '../data/site';
+import { getPosts } from '../data/posts';
+const latest = (await getPosts()).slice(0, 3);
+---
+<Base title={site.name}>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-copy">
+      <p class="eyebrow">Systems Architect · Las Vegas</p>
+      <h1>Architecture that <span class="accent">survives contact with reality</span>.</h1>
+      <p class="lede">
+        I design and build systems that stay understandable as they grow: identity, payments,
+        data and AI agents. I work in fixed-scope engagements with a written result at the end.
+      </p>
+      <div class="hero-meta" aria-label="At a glance">
+        <span><span class="tick">▸</span> {experienceLine}</span>
+        <span><span class="tick">▸</span> .NET · Rust · Go · PostgreSQL · Stellar/Soroban</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/contact/">Book a call →</a>
+        <a class="btn btn-ghost" href="/services/">See services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <Fragment set:html={heroSvg} />
+      <div class="portrait-chip" role="img" aria-label="Portrait of Steven Tomlinson"
+           style="background-image: url('/steven-tomlinson-profile.jpeg');"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-eyebrow">01 · Ways to work with me</p>
+    <h2>Four fixed-scope offers. You know the price before we start.</h2>
+    <OfferCards />
+  </section>
+
+  <section class="section">
+    <p class="section-eyebrow">02 · What I do</p>
+    <h2>Design systems teams can live with for years.</h2>
+    <div class="cards">
+      <div class="card"><h3>Scale without collapse</h3><p>Architectures that stay legible and operable as code, teams and responsibilities grow.</p></div>
+      <div class="card"><h3>Change without rewrites</h3><p>Explicit boundaries and predictable failure modes, so systems survive people and technology changing.</p></div>
+      <div class="card"><h3>Legacy meets modern</h3><p>Integration layers that connect decades-old systems to new platforms without a big-bang cutover.</p></div>
+      <div class="card"><h3>Trust as a first-class concern</h3><p>Identity, provenance and authorization treated as architecture, not afterthoughts.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-eyebrow">03 · Proof</p>
+    <h2>Things I build and run.</h2>
+    <p>These are my own projects, live today. I design them, write the code and keep them running.</p>
+    <ul class="proof">
+      {liveWork.map((w) => (
+        <li><a href={w.url} rel="noopener">{w.name}</a><span>{w.what}</span></li>
+      ))}
+    </ul>
+    <p class="note">Public work also includes the <a href={site.github}>Stellar Identity Framework</a>, the Lockb0x Protocol and a set of reusable .NET components.</p>
+  </section>
+
+  <section class="section">
+    <p class="section-eyebrow">04 · How it works</p>
+    <h2>From first call to finished work.</h2>
+    <ol class="steps">
+      <li><strong>Call</strong>30 minutes, free. You describe the system and the problem; I tell you honestly whether I can help.</li>
+      <li><strong>Proposal</strong>A one-page scope with a fixed price and dates, within two business days.</li>
+      <li><strong>Deposit</strong>Half up front by card or ACH through Stripe. Work starts on the agreed date.</li>
+      <li><strong>Delivery</strong>Written results, code in your repository and a walkthrough. The balance is due on delivery.</li>
+    </ol>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section">
+      <p class="section-eyebrow">05 · Writing</p>
+      <h2>Notes from the work.</h2>
+      <ul class="post-list">
+        {latest.map((p) => (
+          <li><a href={p.url}>{p.data.title}</a> <span class="date">{p.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="section">
+    <p class="callout">The goal is not architectural purity. It is systems teams can live with for years.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="/contact/">Book a call</a>
+      <a class="btn btn-ghost" href="/about/">About me</a>
+    </div>
+  </section>
+</Base>

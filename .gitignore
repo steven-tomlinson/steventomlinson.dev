@@ -1,18 +1,7 @@
-# Jekyll build artifacts
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-
-# Ruby/Bundler
-.bundle/
-vendor/
-
-# macOS
+node_modules/
+dist/
+.astro/
 .DS_Store
-
-# Editor files
 .vscode/
 *.swp
-*.swo
 *~
