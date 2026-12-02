@@ -18,9 +18,9 @@ export const site = {
   clarityId: 'weqgr6h7hi',
 };
 
-// Experience line. Alternatives are listed in the PR for Steven to pick from.
+// Experience line (Steven chose option B, 2026-12-02).
 export const experienceLine =
-  'Writing software since a TRS-80 and a cassette deck. Building for the web since Notepad and FTP.';
+  'From a TRS-80 and a cassette deck to Stellar and AI agents.';
 
 export type Offer = {
   id: string;
