@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Steven Tomlinson',
-  role: 'Systems Architect',
+  role: 'Software Architect',
   url: 'https://steventomlinson.dev',
   email: 'steven.tomlinson@gmail.com',
   location: 'Las Vegas, NV',
@@ -13,7 +13,7 @@ export const site = {
   // Leave empty and the buttons go to the contact form only.
   bookingUrl: '',
   description:
-    'Systems architect in Las Vegas. Fixed-scope architecture reviews, AI agent builds, Stellar integrations and owned-infrastructure setups.',
+    'Software developer and architect in Las Vegas. I help businesses fix, modernize and extend the software they depend on, for a fixed price agreed up front.',
   // Microsoft Clarity project id (already in use on the old site). Empty disables it.
   clarityId: 'weqgr6h7hi',
 };
@@ -38,92 +38,92 @@ export type Offer = {
 export const offers: Offer[] = [
   {
     id: 'architecture-review',
-    name: 'Architecture Review',
+    name: 'Software Health Check',
     price: 'From $3,500',
     priceValue: 3500,
-    duration: 'One system, two weeks',
+    duration: 'Two weeks',
     summary:
-      'I look at one system end to end and tell you, in writing, what will break first, what it will cost to fix, and in what order to fix it.',
+      'Your business runs on software that is slow, fragile or hard to change, and you want to know what to do about it. I look at it closely and give you a written report: what is wrong, what is risky, what to fix first and roughly what it will cost.',
     forWho: [
-      'A system that grew faster than its design and now scares people to change',
-      'A modernization or cloud exit you want to start without a rewrite',
-      'A .NET, PostgreSQL or SQL Server estate nobody fully understands anymore',
+      'Owners or managers who depend on a system that keeps breaking or that nobody wants to touch',
+      'Teams planning to replace or upgrade an older system and wanting a second opinion first',
+      'Companies that inherited software from a developer or vendor who is no longer around',
     ],
     youGet: [
-      'Code, data and infrastructure review, plus short interviews with the people who run it',
-      'A findings report ranked by risk and by cost to fix',
-      'A fix plan your team can execute, sequenced so nothing has to stop',
-      'A 90-minute walkthrough of the results',
+      'I review the code, the database and how it is hosted, and talk with the people who use it',
+      'A plain-English report listing the problems, ranked by how risky and how expensive they are',
+      'A step-by-step plan your own developers or a contractor can follow',
+      'A 90-minute meeting where I walk you through it and answer questions',
     ],
   },
   {
     id: 'ai-agent-sprint',
-    name: 'AI Agent Build Sprint',
+    name: 'AI Assistant Build',
     price: 'From $12,000',
     priceValue: 12000,
     duration: 'Four weeks',
     summary:
-      'A working AI agent or MCP integration connected to your real systems, with the boundaries, approvals and logs that let you trust it in production.',
+      'Your staff spend hours on repetitive work: reading emails, copying data between systems, answering the same questions. I build an AI assistant that does that work inside the tools you already use, and that asks a person before it does anything important.',
     forWho: [
-      'Teams with a repetitive workflow that already lives in email, spreadsheets or tickets',
-      'Products that want to expose their data or actions to Claude and other agents over MCP',
-      'Anyone whose AI pilot works in a demo but not against real data',
+      'Businesses with a repetitive task that lives in email, spreadsheets or a ticket system',
+      'Software companies that want AI tools such as Claude or ChatGPT to work with their product',
+      'Teams that tried an AI tool, liked the demo, and could not get it working with their real data',
     ],
     youGet: [
-      'A scoped agent or MCP server in your repository, with tests',
-      'Explicit tool permissions and human approval on anything that sends, pays or deletes',
-      'Deployment on your own infrastructure and a runbook for operating it',
-      'A handoff session with the developers who will own it',
+      'A working AI assistant connected to your systems, tested on your real data',
+      'Clear limits on what it may do, with a person approving anything that sends, pays or deletes',
+      'It runs on your own accounts and servers, so you own it outright',
+      'Written instructions and a handover session for whoever will look after it',
     ],
   },
   {
     id: 'stellar-integration',
-    name: 'Stellar / Web3 Integration',
+    name: 'Blockchain Payments Integration',
     price: 'From $8,000',
     priceValue: 8000,
-    duration: 'Typically three to four weeks',
+    duration: 'Three to four weeks',
     summary:
-      'Stellar added to a product you already have: wallets and sign-in, payments, Soroban contracts, and multisig accounts with signer rules that match how your business approves money.',
+      'You want to accept or send payments, hold money in escrow, or require two people to approve a payment, using the Stellar network. I add that to the product you already have, without rebuilding it.',
     forWho: [
-      'Products that need payments, escrow or approvals that both sides can verify',
-      'Teams on .NET or JavaScript who want Stellar without rebuilding their app',
-      'Projects that need per-customer or per-project accounts with multiple signers',
+      'Products that need payments or escrow that both sides can check for themselves',
+      'Businesses where a payment should need sign-off from more than one person',
+      'Teams that want to try blockchain payments without hiring a specialist full time',
     ],
     youGet: [
-      'Integration built and tested on TestNet first',
-      'Account, signer and key-handling design written down before any code',
-      'Reusable components (I maintain a Blazor component library for this)',
-      'A MainNet go-live checklist, used only after your review',
+      'Everything built and tested with test money first',
+      'A written plan for accounts, approvals and how keys are kept safe, agreed before I write code',
+      'A checklist for going live with real money, used only after you have reviewed it',
+      'Handover to your developers',
     ],
     notIncluded:
-      'Token issuance and anything that needs securities, money-transmission or legal sign-off. I will tell you when you need counsel.',
+      'Creating your own token or coin, or anything that needs a lawyer or a financial license. If you need one, I will tell you.',
   },
   {
     id: 'owned-growth-stack',
-    name: 'Owned Growth Stack',
+    name: 'Cut-the-Subscriptions Setup',
     price: 'From $2,500',
     priceValue: 2500,
     duration: 'About one week',
     summary:
-      'For a small business paying too many monthly subscriptions: open-source analytics, newsletter and contact tools installed on a server you own, connected to Stripe and your domain email.',
+      'You pay monthly for a CRM, an email newsletter service and website analytics. I replace them with free, open-source versions on a small server you own, so your customer list and numbers stay yours and the monthly bills shrink.',
     forWho: [
-      'Owners paying for a CRM, an email platform and analytics they barely use',
-      'Businesses that want their customer list and numbers on their own server',
-      'Anyone already on a small VPS or willing to run one for about the cost of a lunch a month',
+      'Small businesses paying for several online tools they only half use',
+      'Owners who want their customer list on their own server, not someone else\'s',
+      'Anyone comfortable paying a few dollars a month for a small server instead',
     ],
     youGet: [
-      'Cookie-free analytics (Umami), a newsletter (listmonk) and a simple pipeline sheet or CRM',
-      'Stripe payments and domain email (Resend or Cloudflare Email Routing) wired in',
-      'Backups, memory limits and updates set up so the server stays healthy',
+      'Website visitor stats, a newsletter, and a simple customer and sales tracker, all set up',
+      'Card payments through Stripe and email from your own domain, connected',
+      'Automatic backups and updates, so it keeps running without attention',
       'A one-page guide and a recorded walkthrough',
     ],
   },
 ];
 
 export const liveWork = [
-  { name: 'Wash.Vegas', url: 'https://wash.vegas', what: 'Local services marketplace with Stripe payouts to providers' },
-  { name: 'Pakana Components', url: 'https://pakanacomponents.com', what: 'Blazor component library for Stellar identity and payments' },
-  { name: 'Musubi Press', url: 'https://musubipress.com', what: 'Recipe publication on Cloudflare' },
-  { name: 'Retrovibes.art', url: 'https://retrovibes.art', what: 'Art commissions site on Cloudflare' },
-  { name: 'Faceplant', url: 'https://faceplant.store', what: 'Direct-to-consumer store for vegan lip balm' },
+  { name: 'Wash.Vegas', url: 'https://wash.vegas', what: 'A Las Vegas marketplace for car detailing, solar panel cleaning and housekeeping' },
+  { name: 'Pakana Components', url: 'https://pakanacomponents.com', what: 'Ready-made building blocks other developers license for blockchain sign-in and payments' },
+  { name: 'Musubi Press', url: 'https://musubipress.com', what: 'A recipe website' },
+  { name: 'Retrovibes.art', url: 'https://retrovibes.art', what: 'A site for commissioning artwork' },
+  { name: 'Faceplant', url: 'https://faceplant.store', what: 'An online store for vegan lip balm' },
 ];

@@ -16,26 +16,27 @@ const services = offers.map((o) => ({
   },
 }));
 ---
-<Base title="Services" description="Fixed-scope architecture reviews, AI agent build sprints, Stellar integrations and owned growth stack setups, with starting prices." jsonLd={services}>
+<Base title="Services" description="What Steven Tomlinson offers: software health checks, AI assistant builds, blockchain payments integration and subscription-cutting setups, with starting prices." jsonLd={services}>
   <section class="section">
-    <p class="section-eyebrow">Services</p>
-    <h1>Fixed scope, fixed price, written results.</h1>
+    <p class="kicker">Services</p>
+    <h1>What I offer</h1>
     <p class="lede">
-      Every engagement starts with a free 30-minute call and a one-page proposal. Prices below are
-      starting points; the proposal gives you the exact number before any work begins.
+      Every job starts with a free 30-minute call. After that I send a one-page quote with a fixed
+      price, so you know exactly what you will pay before any work starts. The prices below are
+      where quotes usually begin.
     </p>
     <OfferCards linkTo="anchor" />
   </section>
 
   {offers.map((o) => (
     <section class="offer-detail" id={o.id}>
-      <p class="section-eyebrow">{o.duration}</p>
+      <p class="kicker">{o.duration}</p>
       <h2>{o.name}</h2>
       <p class="offer-price">{o.price}</p>
       <p>{o.summary}</p>
       <div class="offer-cols">
         <div>
-          <h3>A good fit if you have</h3>
+          <h3>This is for you if</h3>
           <ul>{o.forWho.map((x) => <li>{x}</li>)}</ul>
         </div>
         <div>
@@ -45,8 +46,8 @@ const services = offers.map((o) => ({
       </div>
       {o.notIncluded && <p class="note"><strong>Not included:</strong> {o.notIncluded}</p>}
       <div class="contact-row">
-        <a class="btn btn-primary" href={`/contact/?offer=${o.id}`}>Book a call about this</a>
-        <a class="btn btn-ghost" href={`/contact/?offer=${o.id}&type=proposal`}>Request a proposal</a>
+        <a class="btn btn-primary" href={`/contact/?offer=${o.id}`}>Book a free call</a>
+        <a class="btn btn-ghost" href={`/contact/?offer=${o.id}&type=proposal`}>Ask for a quote</a>
       </div>
     </section>
   ))}
@@ -54,8 +55,8 @@ const services = offers.map((o) => ({
   <section class="offer-detail">
     <h2>Something else?</h2>
     <p>
-      If your problem doesn't fit one of these, tell me about it anyway. I also take longer
-      engagements as a fractional architect or senior .NET and PostgreSQL engineer.
+      If your problem doesn't fit one of these, tell me about it anyway. I also take on longer
+      work, part time or as a contractor on your team.
     </p>
     <div class="contact-row"><a class="btn btn-primary" href="/contact/">Get in touch</a></div>
   </section>
