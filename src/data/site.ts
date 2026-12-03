@@ -34,7 +34,7 @@ export type Offer = {
   notIncluded?: string;
 };
 
-// PRICES PENDING STEVEN'S CONFIRMATION (03-steventomlinson-dev.md, "Offers").
+// Prices confirmed by Steven on 2026-12-03.
 export const offers: Offer[] = [
   {
     id: 'architecture-review',
