@@ -18,7 +18,7 @@ const services = offers.map((o) => ({
 ---
 <Base title="Services" description="What Steven Tomlinson offers: software health checks, AI assistant builds, blockchain payments integration and subscription-cutting setups, with starting prices." jsonLd={services}>
   <section class="section">
-    <p class="section-eyebrow">Services</p>
+    <p class="kicker">Services</p>
     <h1>What I offer</h1>
     <p class="lede">
       Every job starts with a free 30-minute call. After that I send a one-page quote with a fixed
@@ -30,7 +30,7 @@ const services = offers.map((o) => ({
 
   {offers.map((o) => (
     <section class="offer-detail" id={o.id}>
-      <p class="section-eyebrow">{o.duration}</p>
+      <p class="kicker">{o.duration}</p>
       <h2>{o.name}</h2>
       <p class="offer-price">{o.price}</p>
       <p>{o.summary}</p>
