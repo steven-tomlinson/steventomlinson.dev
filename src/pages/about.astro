@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="About" description="Steven Tomlinson: systems architect and engineer in Las Vegas. From a TRS-80 and a cassette deck to Stellar, PostgreSQL and AI agents.">
+  <section class="section prose">
+    <p class="section-eyebrow">About</p>
+    <h1>I'm Steven. I build systems that have to keep working.</h1>
+
+    <p>
+      I started writing software as a teenager on a TRS-80 Model III, then a VIC-20 that saved
+      programs to a cassette recorder. If the tape stretched, the program was gone. I still think
+      about failure modes that way.
+    </p>
+    <p>
+      In the 1990s I lived in Honolulu and built some of the earliest websites there by hand, in
+      Notepad, uploaded over FTP, through an early ISP that grew out of a technology incubator
+      backed by the University of Hawaii at Manoa, the State of Hawaii and the City and County of
+      Honolulu.
+    </p>
+    <p>
+      Since then the work has been the same thing at different scales: take a messy real-world
+      process and turn it into a system people can rely on.
+    </p>
+
+    <h2>A few things I've built</h2>
+    <ul>
+      <li>A correspondence and contact management system for the Governor's Office of Hawaii.</li>
+      <li>A high-speed ticket scanning, OCR and validation system for Hawaiian Airlines.</li>
+      <li>A city-wide paid public WiFi network in downtown Honolulu and Waikiki, later sold to Oceanic Time Warner.</li>
+      <li>Open-source porting work on the VA's VistA electronic health record system (OpenVista).</li>
+      <li>Database consolidation in a TS/SCI defense environment, and core-banking data migrations for banks and credit unions.</li>
+      <li>Touch-screen check-in and photo kiosks across resorts on the Las Vegas Strip.</li>
+      <li>Two grant-funded Stellar projects: a Razor component library and the Stellar Identity Framework.</li>
+    </ul>
+    <p>The full history is on my <a href="/resume/">résumé</a>.</p>
+
+    <h2>What I work with now</h2>
+    <p>
+      .NET and Blazor, Rust, Go and PostgreSQL; Stellar and Soroban for payments, identity and
+      multisig; and AI agents and MCP servers, built with explicit permissions and human approval
+      on anything that matters. I run my own production on a small Linux server and Cloudflare,
+      and I prefer owned, open-source infrastructure to another monthly subscription.
+    </p>
+
+    <h2>How I think about architecture</h2>
+    <p>Good architecture answers hard questions early:</p>
+    <ul>
+      <li>What must not fail</li>
+      <li>What must scale</li>
+      <li>What must stay flexible over time</li>
+      <li>What can be allowed to change, and what cannot</li>
+    </ul>
+
+    <h2>Availability</h2>
+    <p>
+      I'm based in {site.location} and work remotely with teams anywhere in the US. I take
+      fixed-scope engagements (see <a href="/services/">services</a>) and longer advisory or senior
+      engineering roles.
+    </p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="/contact/">Book a call</a>
+      <a class="btn btn-ghost" href="/resume/">Résumé</a>
+      <a class="btn btn-ghost" href="/ai-projects/">AI projects</a>
+      <a class="btn btn-ghost" href="/continuing-education/">Continuing education</a>
+    </div>
+  </section>
+</Base>

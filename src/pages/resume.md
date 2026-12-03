@@ -1,3 +1,9 @@
+---
+layout: ../layouts/Page.astro
+title: "Résumé"
+description: "Steven Tomlinson: full-stack software and database engineer, systems architect. Las Vegas, NV."
+---
+
 **Full-stack Software and Database Engineer**  
 Las Vegas, NV | steven.tomlinson@gmail.com |   
 [steventomlinson.dev](http://steventomlinson.dev)  

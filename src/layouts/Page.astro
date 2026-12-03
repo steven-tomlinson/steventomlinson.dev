@@ -1,0 +1,12 @@
+---
+// Layout for plain Markdown pages (résumé, AI projects, continuing education).
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="section prose">
+    <h1>{frontmatter.title}</h1>
+    <slot />
+    <p class="contact-row"><a class="btn btn-primary" href="/contact/">Book a call</a> <a class="btn btn-ghost" href="/services/">See services</a></p>
+  </article>
+</Base>

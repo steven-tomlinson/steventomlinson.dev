@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../data/posts';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Systems of Meaning: notes on architecture, identity, Stellar and AI agents from Steven Tomlinson.">
+  <section class="section">
+    <p class="section-eyebrow">Blog</p>
+    <h1>Systems of Meaning</h1>
+    <p class="lede">Build notes on architecture, identity, Stellar and AI agents. <a href="/rss.xml">RSS</a></p>
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li><a href={p.url}>{p.data.title}</a> <span class="date">{p.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>
