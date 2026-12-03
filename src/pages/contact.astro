@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { site, offers } from '../data/site';
 ---
-<Base title="Contact" description="Book a free 30-minute call with Steven Tomlinson or request a proposal.">
+<Base title="Contact" description="Book a free 30-minute call with Steven Tomlinson or ask for a quote.">
   <section class="section">
     <p class="section-eyebrow">Contact</p>
     <h1>Book a call.</h1>
     <p class="lede">
-      Tell me a little about the system and what's going wrong. I reply within one business day
-      with a few times for a free 30-minute call. If you'd rather skip the call, ask for a proposal
-      and I'll send a one-page scope and price.
+      Tell me a little about your business and what you need. I reply within one business day with
+      a few times for a free 30-minute call. If you'd rather skip the call, ask for a quote and I'll
+      send one page with what I'd do and the price.
     </p>
     {site.bookingUrl && (
       <p><a class="btn btn-primary" href={site.bookingUrl} rel="noopener">Pick a time on my calendar →</a></p>
@@ -33,7 +33,7 @@ import { site, offers } from '../data/site';
         <label>What would you like?
           <select name="type" id="type">
             <option value="call">A 30-minute call</option>
-            <option value="proposal">A written proposal</option>
+            <option value="proposal">A written quote</option>
           </select>
         </label>
         <label>When do you need it?
@@ -44,7 +44,7 @@ import { site, offers } from '../data/site';
           </select>
         </label>
       </div>
-      <label>What's the system, and what's the problem?
+      <label>What's going on, and what would you like to happen?
         <textarea name="message" required></textarea>
       </label>
       <button class="btn btn-primary" type="submit">Send</button>
@@ -69,7 +69,7 @@ import { site, offers } from '../data/site';
         if (!form.reportValidity()) return;
         var f = form.elements;
         var offerText = f.offer.options[f.offer.selectedIndex].text;
-        var kind = f.type.value === 'proposal' ? 'Proposal request' : 'Call request';
+        var kind = f.type.value === 'proposal' ? 'Quote request' : 'Call request';
         var subject = kind + ': ' + offerText.replace(/ \(.*\)$/, '') + (f.company.value ? ' - ' + f.company.value : '');
         var body = [
           'Name: ' + f.name.value,
