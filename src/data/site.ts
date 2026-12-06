@@ -13,7 +13,7 @@ export const site = {
   // Leave empty and the buttons go to the contact form only.
   bookingUrl: '',
   description:
-    'Software developer and architect in Las Vegas. I help businesses fix, modernize and extend the software they depend on, for a fixed price agreed up front.',
+    'Software architect in Las Vegas with 30+ years of experience. I build new systems and improve the ones businesses depend on, using local AI tools that run on your own hardware, for a fixed price agreed up front.',
   // Microsoft Clarity project id (already in use on the old site). Empty disables it.
   clarityId: 'weqgr6h7hi',
 };
