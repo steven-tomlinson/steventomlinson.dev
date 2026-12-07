@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
     </p>
     <p>
       I built it, and I run everything around it: the website, the art, the videos, the social
-      channels, the merch store and the numbers. There is no team. There is me, several AI tools
+      channels, the online stores and the numbers. There is no team. There is me, several AI tools
       with clearly separated jobs, and a set of scripts and scheduled tasks that handle the work
       nobody needs to think about. This page explains how that works, because it is the same
       approach I bring to client work.
@@ -50,9 +50,29 @@ import Base from '../layouts/Base.astro';
       <li><strong>A daily operations report</strong> pulls site, video and player numbers into one dashboard.</li>
     </ul>
 
+    <h2>The store: my self-hosted replacement for Volusion</h2>
+    <p>
+      <a href="https://store.lumenals.com" rel="noopener">store.lumenals.com</a> is a full parts and
+      gear store for the game's vehicles, with about 1,300 products across 18 departments, search,
+      a cart, and a "what fits my vehicle" selector. It runs on an online store platform I built as
+      a self-hosted replacement for hosted platforms such as Volusion, so a store owner keeps their
+      catalog, customers and orders on a server they control instead of paying a platform every
+      month. (It is a demo: the products are fictional and no real orders are taken.)
+    </p>
+    <ul>
+      <li>One code base runs several stores, each with its own database and look. The same build also runs a second demo store.</li>
+      <li>Built with ASP.NET Core and PostgreSQL, and shipped as a locked-down Docker container that uses under 400 MB of memory.</li>
+      <li>Database changes run once per release under a separate account; the running store can only read and write data, and its order and audit records can be added to but never edited.</li>
+      <li>A single script builds a release, copies it to the server, runs the database changes, starts it and checks that it is healthy, and can roll back in one step.</li>
+    </ul>
+    <p>
+      If you run a store on Volusion or a similar platform and want to own it instead,
+      <a href="/contact/">tell me about it</a>.
+    </p>
+
     <h2>Channels managed as one system</h2>
     <p>
-      Lumenals has a website, a YouTube channel, a TikTok account, a Bluesky account, an itch.io
+      Lumenals has a website, a store, a YouTube channel, a TikTok account, a Bluesky account, an itch.io
       page and a merch store. Gameplay footage is cut into short episodes, matched with licensed
       music, written up in the game's voice, and scheduled across the platforms from one
       plan, with each post tracked from draft to published. Site analytics run only behind a

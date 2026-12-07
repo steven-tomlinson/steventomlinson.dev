@@ -124,6 +124,7 @@ export const liveWork = [
   { name: 'Wash.Vegas', url: 'https://wash.vegas', what: 'A Las Vegas marketplace for car detailing, solar panel cleaning and housekeeping' },
   { name: 'Pakana Components', url: 'https://pakanacomponents.com', what: 'Ready-made building blocks other developers license for blockchain sign-in and payments' },
   { name: 'Lumenals', url: 'https://www.lumenals.com', what: 'A free space game that runs in a Chrome tab with no install, built on WebGPU' },
+  { name: 'Lumenals Store', url: 'https://store.lumenals.com', what: 'A demo of my self-hosted online store platform, built to replace hosted platforms such as Volusion' },
   { name: 'Musubi Press', url: 'https://musubipress.com', what: 'A recipe website' },
   { name: 'Retrovibes.art', url: 'https://retrovibes.art', what: 'A site for commissioning artwork' },
   { name: 'Faceplant', url: 'https://faceplant.store', what: 'An online store for vegan lip balm' },
