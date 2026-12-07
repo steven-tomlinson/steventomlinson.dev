@@ -18,6 +18,7 @@ export async function GET() {
     `- [Contact / book a call](${site.url}/contact/)`,
     `- [Résumé](${site.url}/resume/)`,
     `- [AI projects](${site.url}/ai-projects/)`,
+    `- [Lumenals case study: a one-person, AI-augmented studio](${site.url}/lumenals/)`,
     '',
     '## Blog',
     ...posts.map((p) => `- [${p.data.title}](${site.url}${p.url})`),
