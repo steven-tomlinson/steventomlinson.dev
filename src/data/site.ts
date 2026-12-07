@@ -167,6 +167,16 @@ export const offers: Offer[] = [
   },
 ];
 
+// Project network: the same links appear on every project site, so the sites link to each other.
+// Keep in step with the README of steven-tomlinson/public-website (thefirm.codes).
+export const network: { name: string; url: string; what: string }[] = [
+  { name: 'steventomlinson.dev', url: 'https://steventomlinson.dev/', what: 'Software architect, 30+ years' },
+  { name: 'thefirm.codes', url: 'https://thefirm.codes/', what: 'The Firm, consulting practice' },
+  { name: 'pakana.net', url: 'https://pakana.net/', what: 'Construction payments and lien waivers' },
+  { name: 'lumenals.com', url: 'https://lumenals.com/', what: 'Free space game in your browser' },
+  { name: 'store.lumenals.com', url: 'https://store.lumenals.com/', what: 'Self-hosted store platform demo' },
+];
+
 export const liveWork: { name: string; url: string; what: string; more?: string }[] = [
   { name: 'Pakana', url: 'https://pakana.net', what: 'Construction payments and lien waivers for Clark County, Nevada, where the software never holds the money (in testing)', more: '/pakana/' },
   { name: 'Wash.Vegas', url: 'https://wash.vegas', what: 'A Las Vegas marketplace for car detailing, solar panel cleaning and housekeeping' },

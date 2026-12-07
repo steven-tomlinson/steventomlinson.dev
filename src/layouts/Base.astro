@@ -1,5 +1,5 @@
 ---
-import { site, offers, profile } from '../data/site';
+import { site, offers, profile, network } from '../data/site';
 import '../styles/site.css';
 
 interface Props {
@@ -40,6 +40,13 @@ const person = {
   })),
   address: { '@type': 'PostalAddress', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' },
   sameAs: [site.github, site.linkedin],
+  worksFor: {
+    '@type': 'ProfessionalService',
+    '@id': 'https://thefirm.codes/#org',
+    name: 'The Firm',
+    url: 'https://thefirm.codes/',
+    sameAs: ['https://www.linkedin.com/company/the-firm-codes/'],
+  },
 };
 const ld = [person, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
@@ -97,6 +104,18 @@ const ld = [person, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [
     <main>
       <slot />
     </main>
+
+    <nav class="network" aria-label="Projects by Steven Tomlinson">
+      <h2>Projects by Steven Tomlinson</h2>
+      <ul>
+        {network.map((n) => (
+          <li>
+            {n.url.startsWith(site.url) ? <span class="here">{n.name}</span> : <a href={n.url}>{n.name}</a>}
+            <span>{n.what}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <footer class="foot">
       <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
