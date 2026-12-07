@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const pageUrl = `${site.url}/pakana/`;
+const faq = [
+  {
+    q: 'What is Pakana?',
+    a: 'Pakana (pakana.net) is construction payment software for projects in Clark County, Nevada. It puts payment requests, Nevada lien notices, lien waivers and approvals in one workflow, so the owner approves each payment, a licensed professional releases it, and every waiver is on file. Steven Tomlinson designed and built it.',
+  },
+  {
+    q: 'Does Pakana hold or move money?',
+    a: 'No. The money stays in a bank account controlled by the licensed professional, such as a construction attorney. Pakana never holds a key that can move money and cannot make a payment on its own. Each signer uses their own key.',
+  },
+  {
+    q: 'Is Pakana live?',
+    a: 'Not yet. Pakana is in testing on a staging site and does not handle real money. Before it does, it still needs review of its lien document wording by outside counsel, an independent security review, tested backup restores and written operating procedures. It is looking for a first pilot project in Clark County.',
+  },
+  {
+    q: 'Who is Pakana for?',
+    a: 'Construction attorneys and other licensed professionals who run a project and release payments; owners and owner\'s representatives who approve each request; contractors, subcontractors and suppliers who submit and sign payment requests; and lenders and title companies who need to check lien status. Contractors, lenders and title companies are invited by the owner or agent and use it free.',
+  },
+  {
+    q: 'What is Pakana built with?',
+    a: 'ASP.NET Core and Razor on .NET, a relational database, and the Stellar network for signed, tamper-evident records of approvals and releases. Accounts require two-factor authentication.',
+  },
+];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': 'https://pakana.net/#software',
+    name: 'Pakana',
+    url: 'https://pakana.net',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Construction payments and lien waiver management',
+    operatingSystem: 'Web',
+    description:
+      'Construction payment workflow for Clark County, Nevada: payment requests, Nevada lien notices, lien waivers and approvals in one place. The owner approves, the licensed professional releases, and Pakana never holds the money. In testing; does not handle real money yet.',
+    areaServed: { '@type': 'AdministrativeArea', name: 'Clark County, Nevada' },
+    creator: { '@id': `${site.url}/#person` },
+    author: { '@id': `${site.url}/#person` },
+    softwareVersion: 'Testing (staging)',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: pageUrl,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<Base
+  title="Pakana: construction payments and lien waivers"
+  description="Pakana (pakana.net) is construction payment software for Clark County, Nevada, designed and built by Steven Tomlinson: payment requests, lien notices, waivers and approvals in one workflow, with the money never held by the software. In testing."
+  jsonLd={ld}
+>
+  <section class="section prose">
+    <p class="kicker">Featured project</p>
+    <h1>Pakana: construction payments where the software never holds the money</h1>
+
+    <p>
+      <a href="https://pakana.net" rel="noopener">Pakana</a> is construction payment software I
+      designed and built for projects in Clark County, Nevada. It brings payment requests, Nevada
+      lien notices, lien waivers and approvals into one workflow. The owner approves each payment,
+      a licensed professional releases it, and every waiver is on file before the money moves.
+    </p>
+    <p>
+      It is the product I have spent the most years on, and it draws on two earlier systems of mine:
+      Three Lock Box, a lien-release and disbursement application I built and ran from 2018 to 2022,
+      and the grant-funded Stellar component library and Stellar Identity Framework.
+    </p>
+
+    <h2>The problem it solves</h2>
+    <p>
+      On a construction project, money and paperwork move separately. Payment requests arrive by
+      email, lien waivers are chased by phone, and the owner often pays before the right waiver is in
+      hand. Pakana ties them together: a payment request comes in with its conditional waiver, the
+      owner reviews both, the licensed professional releases the payment, and the unconditional
+      waiver is collected afterwards. Lenders and title companies can check lien status without
+      asking anyone.
+    </p>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>A construction attorney or other licensed professional invites the owner.</li>
+      <li>The owner sets up the budget and the contracts.</li>
+      <li>Contractors accept their work, and the right lien notices are prepared for them.</li>
+      <li>Contractors submit payment requests with conditional waivers attached.</li>
+      <li>The owner approves, the licensed professional releases the payment, and the unconditional waiver is collected.</li>
+    </ol>
+    <p>
+      Pakana prepares the Nevada documents involved: the Notice of Right to Lien, the Information to
+      Owner notice, conditional and unconditional waivers, and the residential Notice of Intent to
+      Lien. The wording of those forms is a draft under review by outside counsel.
+    </p>
+
+    <h2>Designed so the software can't misuse the money</h2>
+    <ul>
+      <li>Funds stay in a bank account controlled by the licensed professional. Pakana cannot make a payment on its own.</li>
+      <li>Pakana never holds a key that can move money. Each signer, owner and professional, uses their own.</li>
+      <li>Approvals, releases and waivers are signed and kept on a tamper-evident record, built on the Stellar network.</li>
+      <li>Every account needs two-factor authentication, and platform support can see records but cannot release payments.</li>
+    </ul>
+
+    <h2>Where it stands</h2>
+    <p>
+      Pakana is in testing on a staging site and does not handle real money yet. Before it does, it
+      still needs review of its document wording by outside counsel, an independent security review,
+      tested backup restores and written operating procedures. The first live project will be limited
+      to one licensed professional and a capped amount. I am looking for a first pilot project in
+      Clark County, and anyone can <a href="https://pakana.net" rel="noopener">create a test account</a>.
+    </p>
+
+    <h2>What building it shows about my work</h2>
+    <ul>
+      <li><strong>Start from what must never fail.</strong> Here that is "the software must never be able to move the money," so the design gives it no key that can.</li>
+      <li><strong>Be honest about status.</strong> Pakana says on every page that it is in testing, and lists what is left before it handles funds.</li>
+      <li><strong>Pick proven tools.</strong> ASP.NET Core and Razor for the application, a relational database for the records, and Stellar only where an independent, tamper-evident record earns its place.</li>
+      <li><strong>AI tools help, a person decides.</strong> I use AI coding assistants to draft and review code and documents; I review and approve every change.</li>
+    </ul>
+    <p>
+      If your business needs approvals, payments or escrow that more than one party can check, the
+      same approach is behind my <a href="/services/#stellar-integration">Blockchain Payments
+      Integration</a>. If you have an older system that handles money and want a second opinion,
+      start with a <a href="/services/#architecture-review">Software Health Check</a>.
+    </p>
+
+    <h2>Questions people ask about Pakana</h2>
+    {faq.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+
+    <div class="contact-row">
+      <a class="btn btn-primary" href="/contact/">Book a free call</a>
+      <a class="btn btn-ghost" href="https://pakana.net" rel="noopener">Visit pakana.net</a>
+    </div>
+  </section>
+</Base>

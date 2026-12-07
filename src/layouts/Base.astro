@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, offers, profile } from '../data/site';
 import '../styles/site.css';
 
 interface Props {
@@ -19,10 +19,25 @@ const nav = [
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${site.url}/#person`,
   name: site.name,
   jobTitle: site.role,
   url: site.url,
   image: `${site.url}/steven-tomlinson-profile.jpeg`,
+  description: profile.summary,
+  knowsAbout: profile.knowsAbout,
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: site.role,
+    occupationLocation: { '@type': 'City', name: 'Las Vegas, NV' },
+    skills: profile.knowsAbout.join(', '),
+  },
+  makesOffer: offers.map((o) => ({
+    '@type': 'Offer',
+    name: o.name,
+    url: `${site.url}/services/#${o.id}`,
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: o.priceValue, priceCurrency: 'USD' },
+  })),
   address: { '@type': 'PostalAddress', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' },
   sameAs: [site.github, site.linkedin],
 };
@@ -42,6 +57,10 @@ const ld = [person, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="author" content={site.name} />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   <meta property="og:image" content={`${site.url}/steven-tomlinson-profile.jpeg`} />
   <meta name="twitter:card" content="summary" />
   <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href="/rss.xml" />

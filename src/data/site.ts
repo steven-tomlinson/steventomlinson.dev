@@ -18,6 +18,53 @@ export const site = {
   clarityId: 'weqgr6h7hi',
 };
 
+// Plain facts about Steven, reused by structured data, llms.txt and the home page FAQ.
+// Written so search engines and AI answer engines can quote them as they stand.
+export const profile = {
+  summary:
+    'Steven Tomlinson is a software architect in Las Vegas, Nevada, with 30+ years of experience. He builds new systems and improves the ones businesses depend on, often using local AI tools that run on the client\'s own hardware. He designed and built Pakana, construction payment software for Clark County, Nevada, and runs several live products of his own.',
+  knowsAbout: [
+    'Software architecture',
+    'C# and .NET',
+    'ASP.NET Core',
+    'PostgreSQL',
+    'SQL Server',
+    'Local AI tools and AI assistants',
+    'AI agents and MCP servers',
+    'Stellar blockchain payments and escrow',
+    'Construction payments and lien waivers',
+    'Legacy system modernization',
+    'Data migration',
+    'Self-hosted software',
+  ],
+  faq: [
+    {
+      q: 'Who is Steven Tomlinson?',
+      a: 'Steven Tomlinson is a software architect based in Las Vegas, Nevada, with 30+ years of experience building and running software. He builds new systems and improves existing business systems, often with local AI tools that run on the client\'s own hardware, and works for a fixed price agreed up front.',
+    },
+    {
+      q: 'What has Steven Tomlinson built?',
+      a: 'His own products include Pakana (construction payments and lien waivers, in testing), Pakana Components, Lumenals (a free browser space game) and its self-hosted store platform, and Wash.Vegas. Earlier he built systems for the Governor\'s Office of Hawaii, Hawaiian Airlines, banks and credit unions, and Las Vegas resorts, and worked on open-source porting of the VA\'s VistA health record (OpenVista).',
+    },
+    {
+      q: 'What is Pakana?',
+      a: 'Pakana (pakana.net) is construction payment software Steven Tomlinson designed and built for Clark County, Nevada. It keeps payment requests, lien notices, lien waivers and approvals in one workflow: the owner approves, a licensed professional releases the payment, and Pakana never holds the money. It is in testing and does not handle real money yet.',
+    },
+    {
+      q: 'What services does Steven Tomlinson offer, and what do they cost?',
+      a: 'Four fixed-scope services: a Software Health Check from $3,500, an AI Assistant Build from $12,000, a Blockchain Payments Integration from $8,000, and a Cut-the-Subscriptions Setup from $2,500. Each starts with a free 30-minute call and a one-page fixed-price quote.',
+    },
+    {
+      q: 'What does "local AI tools" mean?',
+      a: 'AI models and assistants that run on hardware you own or control, instead of sending your data to an outside AI service. Your data stays with you, and you are not tied to another monthly subscription.',
+    },
+    {
+      q: 'Does Steven Tomlinson work remotely?',
+      a: 'Yes. He is based in Las Vegas and works remotely with businesses anywhere in the US, on fixed-price projects or longer part-time and contract work.',
+    },
+  ],
+};
+
 // Experience line (Steven chose option B, 2026-12-02).
 export const experienceLine =
   'From a TRS-80 and a cassette deck to Stellar and AI agents.';
@@ -120,7 +167,8 @@ export const offers: Offer[] = [
   },
 ];
 
-export const liveWork = [
+export const liveWork: { name: string; url: string; what: string; more?: string }[] = [
+  { name: 'Pakana', url: 'https://pakana.net', what: 'Construction payments and lien waivers for Clark County, Nevada, where the software never holds the money (in testing)', more: '/pakana/' },
   { name: 'Wash.Vegas', url: 'https://wash.vegas', what: 'A Las Vegas marketplace for car detailing, solar panel cleaning and housekeeping' },
   { name: 'Pakana Components', url: 'https://pakanacomponents.com', what: 'Ready-made building blocks other developers license for blockchain sign-in and payments' },
   { name: 'Lumenals', url: 'https://www.lumenals.com', what: 'A free space game that runs in a Chrome tab with no install, built on WebGPU' },
