@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Lumenals: a one-person, AI-augmented studio" description="How Steven Tomlinson builds and runs Lumenals, a free browser space game, as a one-person shop: AI models for drafts and art, scripts and scheduled tasks for routine work, and a person approving anything that matters.">
+  <section class="section prose">
+    <p class="kicker">Case study</p>
+    <h1>Lumenals: a game studio run by one person and a team of AI tools</h1>
+
+    <p>
+      <a href="https://www.lumenals.com" rel="noopener">Lumenals</a> is a free space game set in the
+      Solar System in 2189. You fly a cargo hauler from a station in Earth orbit to the Moon and
+      beyond, docking at stations and hauling freight. It runs in a Chrome tab with no install.
+    </p>
+    <p>
+      I built it, and I run everything around it: the website, the art, the videos, the social
+      channels, the merch store and the numbers. There is no team. There is me, several AI tools
+      with clearly separated jobs, and a set of scripts and scheduled tasks that handle the work
+      nobody needs to think about. This page explains how that works, because it is the same
+      approach I bring to client work.
+    </p>
+
+    <h2>The rule that makes it work</h2>
+    <p>
+      AI tools propose; I decide. Every model drafts, reviews and hands work to the others, but
+      only I approve anything public, anything that costs money, or anything that changes the
+      look or scope of the game. Routine choices get settled between the tools with evidence, and
+      every real decision is written down. The game's code base has more than ninety short
+      decision records, so anyone (person or AI) can see why something is the way it is.
+    </p>
+
+    <h2>Different AI tools for different jobs</h2>
+    <ul>
+      <li><strong>Claude</strong> writes and tests the code, the specification, the style guides, the wording and the reviews of everyone else's work.</li>
+      <li><strong>ChatGPT</strong> and <strong>Google Gemini</strong> make concept art and photographic stills, each on its own subjects, from shared prompts and a shared style guide.</li>
+      <li>They work through a shared folder with a simple protocol: each tool's drafts, written reviews, handoffs between tools, a status board, and an "approved" folder that only I move things into.</li>
+      <li>The game has its own AI voice, Quangle, who speaks for it on Bluesky and in player-facing messages, from a written voice guide.</li>
+    </ul>
+
+    <h2>Scripts and scheduled tasks for work that needs no judgment</h2>
+    <p>
+      If a task needs neither a person nor an AI to think about it, it becomes a script or a
+      scheduled job, so it runs the same way every time and costs nothing to repeat.
+    </p>
+    <ul>
+      <li><strong>Releases:</strong> one command builds the game and publishes it to Cloudflare Pages.</li>
+      <li><strong>Merch:</strong> one piece of approved art goes in, and draft products come out at the print-on-demand shops (Printify and Printful). Nothing is published or priced for sale until I say so.</li>
+      <li><strong>Terrain:</strong> scripts fetch NASA lunar elevation data, check it against locked hashes, and bake it into the terrain the game flies over.</li>
+      <li><strong>Images:</strong> every space image comes from NASA, ESA or ESO archives, and the build refuses any image without an allowed licence and a credit line.</li>
+      <li><strong>A scheduled "librarian"</strong> refreshes a shared data room twice a day with the latest metrics, videos and links, logs every run, and tells me when something fails.</li>
+      <li><strong>A daily operations report</strong> pulls site, video and player numbers into one dashboard.</li>
+    </ul>
+
+    <h2>Channels managed as one system</h2>
+    <p>
+      Lumenals has a website, a YouTube channel, a TikTok account, a Bluesky account, an itch.io
+      page and a merch store. Gameplay footage is cut into short episodes, matched with licensed
+      music, written up in the game's voice, and scheduled across the platforms from one
+      plan, with each post tracked from draft to published. Site analytics run only behind a
+      consent bar.
+    </p>
+
+    <h2>The tools behind it</h2>
+    <ul>
+      <li>The game: TypeScript and Three.js, using WebGPU with a WebGL 2 fallback, built with Vite in a pnpm monorepo.</li>
+      <li>Quality: unit tests with Vitest, browser tests with Playwright, and lint rules that keep the game's core rules pure and replayable.</li>
+      <li>3D models: built in Blender from Python scripts, so a model is code that can be rebuilt and reviewed like any other change.</li>
+      <li>Art and video: Claude, ChatGPT and Gemini for concepts and stills, plus video and sound tools for the short-form channels.</li>
+      <li>Operations: Cloudflare, Google Drive for the shared folders and data room, Google Analytics and Microsoft Clarity, and GitHub for code and decision records.</li>
+    </ul>
+
+    <h2>What this means for your business</h2>
+    <p>
+      The same pattern works for an ordinary business: AI tools draft and check the work, plain
+      scripts and scheduled tasks handle the routine, and a person signs off on anything public
+      or expensive. It lets a small team do the work of a much larger one without losing control
+      of what goes out the door. If you want that for your own operations, see
+      <a href="/services/">what I offer</a>, starting with an
+      <a href="/services/#ai-agent-sprint">AI Assistant Build</a>.
+    </p>
+
+    <div class="contact-row">
+      <a class="btn btn-primary" href="/contact/">Book a free call</a>
+      <a class="btn btn-ghost" href="https://www.lumenals.com" rel="noopener">Play Lumenals</a>
+    </div>
+  </section>
+</Base>
