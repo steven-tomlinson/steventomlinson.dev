@@ -1,11 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
 import OfferCards from '../components/OfferCards.astro';
-import { site, liveWork } from '../data/site';
+import { site, liveWork, profile } from '../data/site';
 import { getPosts } from '../data/posts';
 const latest = (await getPosts()).slice(0, 3);
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${site.url}/#person` },
+    about: { '@id': `${site.url}/#person` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${site.url}/`,
+    mainEntity: { '@id': `${site.url}/#person` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: `${site.url}/`,
+    mainEntity: profile.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
-<Base title={site.name}>
+<Base title={site.name} jsonLd={ld}>
   <section class="hero" aria-label="Introduction">
     <div class="hero-copy">
       <p class="kicker">Software architect · Las Vegas</p>
@@ -31,6 +60,23 @@ const latest = (await getPosts()).slice(0, 3);
   </section>
 
   <section class="section">
+    <p class="kicker">Featured project</p>
+    <h2>Pakana: construction payments where the software never holds the money</h2>
+    <p>
+      <a href="https://pakana.net" rel="noopener">Pakana</a> is the product I have spent the most
+      years on. It brings payment requests, Nevada lien notices, lien waivers and approvals on
+      Clark County construction projects into one workflow. The owner approves each payment, a
+      licensed professional releases it from an account they control, and every waiver is on file.
+      Pakana never holds a key that can move money. It is in testing now and looking for a first
+      pilot project.
+    </p>
+    <div class="contact-row">
+      <a class="btn btn-ghost" href="/pakana/">How I built Pakana</a>
+      <a class="btn btn-ghost" href="https://pakana.net" rel="noopener">Visit pakana.net</a>
+    </div>
+  </section>
+
+  <section class="section">
     <h2>How working with me goes</h2>
     <ol class="steps">
       <li><strong>A free call</strong>30 minutes. You explain the problem. I tell you honestly whether I can help.</li>
@@ -42,10 +88,10 @@ const latest = (await getPosts()).slice(0, 3);
 
   <section class="section">
     <h2>Things I've built that are running today</h2>
-    <p>These are my own businesses and projects. I wrote the software and I keep it running.</p>
+    <p>These are my own businesses and projects. I wrote the software and I keep it running. Pakana is in testing; the rest are live.</p>
     <ul class="proof">
       {liveWork.map((w) => (
-        <li><a href={w.url} rel="noopener">{w.name}</a><span>{w.what}</span></li>
+        <li><a href={w.url} rel="noopener">{w.name}</a><span>{w.what}{w.more && <> · <a href={w.more}>case study</a></>}</span></li>
       ))}
     </ul>
     <p>Curious how one person runs all this? <a href="/lumenals/">See how I build and run Lumenals</a> with AI tools, scripts and scheduled tasks.</p>
@@ -62,6 +108,16 @@ const latest = (await getPosts()).slice(0, 3);
       </ul>
     </section>
   )}
+
+  <section class="section prose">
+    <h2>Questions people ask</h2>
+    {profile.faq.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+  </section>
 
   <section class="section end">
     <h2>Have a problem in mind?</h2>
