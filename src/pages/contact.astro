@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, offers } from '../data/site';
+const live = Boolean(site.leadsEndpoint && site.turnstileSiteKey);
 ---
 <Base title="Contact" description="Book a free 30-minute call with Steven Tomlinson or ask for a quote.">
   <section class="section">
@@ -17,11 +18,11 @@ import { site, offers } from '../data/site';
 
     <form class="form" id="contact-form" action={`mailto:${site.email}`} method="post" enctype="text/plain">
       <div class="row">
-        <label>Your name <input name="name" required autocomplete="name" /></label>
-        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+        <label>Your name <input name="name" required maxlength="120" autocomplete="name" /></label>
+        <label>Email <input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
       </div>
       <div class="row">
-        <label>Company or project <input name="company" autocomplete="organization" /></label>
+        <label>Company or project <input name="company" maxlength="160" autocomplete="organization" /></label>
         <label>I'm interested in
           <select name="offer" id="offer">
             {offers.map((o) => <option value={o.id}>{o.name} ({o.price.toLowerCase()})</option>)}
@@ -45,28 +46,53 @@ import { site, offers } from '../data/site';
         </label>
       </div>
       <label>What's going on, and what would you like to happen?
-        <textarea name="message" required></textarea>
+        <textarea name="message" required maxlength="5000"></textarea>
       </label>
+      {live && (
+        <>
+          {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
+          <div class="hp" aria-hidden="true">
+            <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="dark"></div>
+        </>
+      )}
       <button class="btn btn-primary" type="submit">Send</button>
-      <p class="note">
-        This opens your email app with the message filled in. If that doesn't work, email me
-        directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
-      </p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+      {live ? (
+        <p class="note">
+          Your message comes straight to me, and I only use your details to reply. Prefer email?
+          Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      ) : (
+        <p class="note">
+          This opens your email app with the message filled in. If that doesn't work, email me
+          directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      )}
     </form>
+
+    <div class="form-done" id="form-done" hidden>
+      <h2>Thanks, your message is in.</h2>
+      <p id="done-text">I'll reply within one business day.</p>
+      <p id="done-booking" hidden><a class="btn btn-primary" id="done-booking-link" href="#" rel="noopener">Pick a time on my calendar now →</a></p>
+    </div>
   </section>
 
-  <script is:inline define:vars={{ email: site.email }}>
+  {live && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  <script is:inline define:vars={{ email: site.email, endpoint: live ? site.leadsEndpoint : '' }}>
     (function () {
       var form = document.getElementById('contact-form');
+      var statusEl = document.getElementById('form-status');
       var params = new URLSearchParams(location.search);
       var offer = params.get('offer');
       var type = params.get('type');
+      var shownAt = Date.now();
       if (offer && form.offer.querySelector('option[value="' + CSS.escape(offer) + '"]')) form.offer.value = offer;
       if (type === 'proposal') form.type.value = 'proposal';
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!form.reportValidity()) return;
+      function mailtoFallback() {
         var f = form.elements;
         var offerText = f.offer.options[f.offer.selectedIndex].text;
         var kind = f.type.value === 'proposal' ? 'Quote request' : 'Call request';
@@ -81,8 +107,52 @@ import { site, offers } from '../data/site';
           '',
           f.message.value,
         ].join('\n');
-        if (window.clarity) window.clarity('event', 'contact_submit');
         location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      function say(text) {
+        statusEl.textContent = text;
+        statusEl.hidden = !text;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        if (window.clarity) window.clarity('event', 'contact_submit');
+        if (!endpoint) return mailtoFallback();
+
+        var data = Object.fromEntries(new FormData(form).entries());
+        data.t = String(shownAt);
+        data.page = location.href;
+        var button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        say('Sending…');
+
+        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+          .then(function (res) { return res.json().then(function (body) { return { status: res.status, body: body }; }); })
+          .then(function (r) {
+            if (r.body && r.body.ok) {
+              form.hidden = true;
+              var done = document.getElementById('form-done');
+              if (form.type.value === 'proposal') document.getElementById('done-text').textContent = "I'll send a one-page quote within one business day.";
+              if (r.body.bookingUrl) {
+                document.getElementById('done-booking-link').href = r.body.bookingUrl;
+                document.getElementById('done-booking').hidden = false;
+                document.getElementById('done-text').textContent = "If you'd like, pick a time for the call now. Otherwise I'll reply within one business day with a few options.";
+              }
+              done.hidden = false;
+              if (window.clarity) window.clarity('event', 'contact_saved');
+              return;
+            }
+            button.disabled = false;
+            if (window.turnstile) window.turnstile.reset();
+            say((r.body && r.body.error) || 'Something went wrong. Please try again, or email me directly.');
+          })
+          .catch(function () {
+            button.disabled = false;
+            say('Could not reach the form service, so your email app will open with the message filled in.');
+            setTimeout(mailtoFallback, 1200);
+          });
       });
     })();
   </script>

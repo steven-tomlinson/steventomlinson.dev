@@ -12,6 +12,11 @@ export const site = {
   // schedule) and every "Book a call" button will offer it next to the contact form.
   // Leave empty and the buttons go to the contact form only.
   bookingUrl: '',
+  // Lead intake on the droplet (vegas-sites-infrastructure services/leads) and its Cloudflare
+  // Turnstile site key. Set both and the contact form saves leads there; leave either empty and
+  // the form falls back to opening the visitor's email app.
+  leadsEndpoint: '',
+  turnstileSiteKey: '',
   description:
     'Software architect in Las Vegas with 30+ years of experience. I build new systems and improve the ones businesses depend on, using local AI tools that run on your own hardware, for a fixed price agreed up front.',
   // Microsoft Clarity project id (already in use on the old site). Empty disables it.
