@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { offers } from '../data/site';
+import { depositLinks, offerAliases } from '../data/deposits';
+const fmt = (n: number) => '$' + n.toLocaleString('en-US');
+const choices = offers.filter((o) => depositLinks[o.id]);
+---
+<Base title="Start a project" description="Ready to go after our call? Pay the 50% deposit to hold your start date.">
+  <section class="section">
+    <p class="kicker">Start a project</p>
+    <h1>Ready to start?</h1>
+    <p class="lede">
+      If we've talked and agreed on the work, this is where you book it. You pay half now to hold
+      your start date. I invoice the other half when the work is delivered.
+    </p>
+    <p class="note">
+      Haven't talked with me yet? <a href="/contact/">Book a free call first</a>. It's the fastest
+      way to find out whether I'm the right person for the job.
+    </p>
+
+    <form class="form start-form" id="start-form">
+      <label>What are we doing?
+        <select id="offer" name="offer" required>
+          {choices.map((o) => (
+            <option value={o.id} data-total={o.priceValue}>{o.name} ({o.price.replace('From ', 'from ')})</option>
+          ))}
+        </select>
+      </label>
+      <p class="deposit-line" id="deposit-line" aria-live="polite"></p>
+      <label>Your email
+        <input id="email" name="email" type="email" required autocomplete="email" />
+      </label>
+      <button class="btn btn-primary" type="submit" id="pay">Pay deposit</button>
+      <p class="note">
+        Payment is handled by Stripe. You'll get a receipt by email.
+      </p>
+    </form>
+  </section>
+
+  <style>
+    .deposit-line { margin: -0.4rem 0 0; color: var(--ink-soft); }
+    .deposit-line strong { color: var(--ink); }
+  </style>
+
+  <script is:inline define:vars={{ links: depositLinks, aliases: offerAliases }}>
+    (function () {
+      var form = document.getElementById('start-form');
+      var sel = document.getElementById('offer');
+      var line = document.getElementById('deposit-line');
+      var pay = document.getElementById('pay');
+      function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+      function update() {
+        var total = +sel.selectedOptions[0].dataset.total;
+        var half = total / 2;
+        line.innerHTML = 'Deposit today: <strong>' + fmt(half) + '</strong>. Balance on delivery: ' + fmt(half) + '.';
+        pay.textContent = 'Pay ' + fmt(half) + ' deposit';
+      }
+      var pre = new URLSearchParams(location.search).get('offer');
+      if (pre) { pre = aliases[pre] || pre; if (links[pre]) sel.value = pre; }
+      sel.addEventListener('change', update);
+      update();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        if (window.clarity) window.clarity('event', 'deposit_click');
+        var u = new URL(links[sel.value]);
+        u.searchParams.set('prefilled_email', document.getElementById('email').value);
+        location.href = u.toString();
+      });
+    })();
+  </script>
+</Base>
