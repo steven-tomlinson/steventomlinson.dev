@@ -143,6 +143,16 @@ th { background: var(--surface); color: var(--ink); }
 .callout { color: var(--ink-soft); }
 .end { background: linear-gradient(120deg, #15223a, #1c2f4f); border: 1px solid #2c4366; border-radius: 14px; padding: 40px; margin-top: 48px; }
 
+/* Project network (same links on every project site) */
+.network { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 28px; }
+.network h2 { font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-bright); font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.network ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 24px; }
+.network li { margin: 0; }
+.network a { font-weight: 600; }
+.network span { display: block; color: var(--muted); font-size: 0.92rem; }
+.network .here { color: var(--muted); font-weight: 600; }
+.network + .foot { margin-top: 28px; }
+
 /* Footer */
 .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 40px 0 56px; margin-top: 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.92rem; }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
