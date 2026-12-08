@@ -1,4 +1,4 @@
-import { site, offers, experienceLine, profile, liveWork } from '../data/site';
+import { site, offers, quickOffers, experienceLine, profile, liveWork } from '../data/site';
 import { getPosts } from '../data/posts';
 
 export async function GET() {
@@ -22,6 +22,7 @@ export async function GET() {
     ...liveWork.map((w) => `- [${w.name}](${w.url}): ${w.what}`),
     '',
     '## Services',
+    ...quickOffers.map((o) => `- [${o.name}](${site.url}/services/#${o.id}): ${o.price}, ${o.duration.toLowerCase()}. ${o.summary} Not included: ${o.notIncluded}`),
     ...offers.map((o) => `- [${o.name}](${site.url}/services/#${o.id}): ${o.price}, ${o.duration.toLowerCase()}. ${o.summary}`),
     '',
     '## Questions and answers',

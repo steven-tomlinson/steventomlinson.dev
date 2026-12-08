@@ -174,3 +174,9 @@ th { background: var(--surface); color: var(--ink); }
   .card, .btn { transition: none; }
   .card:hover { transform: none; }
 }
+
+/* Quick offers: several short paragraphs and a list, with the request button kept at the bottom. */
+.quick-offer p { flex: 0 0 auto; }
+.quick-offer h4 { margin: 0.6rem 0 0.2rem; font-size: 1rem; }
+.quick-offer ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
+.quick-offer .btn { margin-top: auto; align-self: flex-start; }

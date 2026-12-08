@@ -1,5 +1,5 @@
 ---
-import { site, offers, profile, network } from '../data/site';
+import { site, offers, quickOffers, profile, network } from '../data/site';
 import '../styles/site.css';
 
 interface Props {
@@ -32,12 +32,21 @@ const person = {
     occupationLocation: { '@type': 'City', name: 'Las Vegas, NV' },
     skills: profile.knowsAbout.join(', '),
   },
-  makesOffer: offers.map((o) => ({
-    '@type': 'Offer',
-    name: o.name,
-    url: `${site.url}/services/#${o.id}`,
-    priceSpecification: { '@type': 'PriceSpecification', minPrice: o.priceValue, priceCurrency: 'USD' },
-  })),
+  makesOffer: [
+    ...quickOffers.map((o) => ({
+      '@type': 'Offer',
+      name: o.name,
+      url: `${site.url}/services/#${o.id}`,
+      price: o.priceValue,
+      priceCurrency: 'USD',
+    })),
+    ...offers.map((o) => ({
+      '@type': 'Offer',
+      name: o.name,
+      url: `${site.url}/services/#${o.id}`,
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: o.priceValue, priceCurrency: 'USD' },
+    })),
+  ],
   address: { '@type': 'PostalAddress', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' },
   sameAs: [site.github, site.linkedin],
   worksFor: {

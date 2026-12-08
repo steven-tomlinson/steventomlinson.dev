@@ -1,7 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import OfferCards from '../components/OfferCards.astro';
-import { offers, site } from '../data/site';
+import QuickOffers from '../components/QuickOffers.astro';
+import { offers, quickOffers, site } from '../data/site';
+// The two small offers have exact prices; the larger projects show where quotes begin.
+const quickServices = quickOffers.map((o) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: o.name,
+  description: o.summary,
+  provider: { '@type': 'Person', name: site.name, url: site.url },
+  areaServed: 'US',
+  offers: { '@type': 'Offer', price: o.priceValue, priceCurrency: 'USD', url: `${site.url}/services/#${o.id}` },
+}));
 const services = offers.map((o) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -16,14 +27,23 @@ const services = offers.map((o) => ({
   },
 }));
 ---
-<Base title="Services" description="What Steven Tomlinson offers: software health checks, AI assistant builds, blockchain payments integration and subscription-cutting setups, with starting prices." jsonLd={services}>
+<Base title="Services" description="What Steven Tomlinson offers: a $195 Software Second Opinion, a $950 Application Architecture Sketch, and larger fixed-scope projects (software health checks, AI assistant builds, blockchain payments integration and subscription-cutting setups) with starting prices." jsonLd={[...quickServices, ...services]}>
   <section class="section">
     <p class="kicker">Services</p>
     <h1>What I offer</h1>
     <p class="lede">
-      Every job starts with a free 30-minute call. After that I send a one-page quote with a fixed
-      price, so you know exactly what you will pay before any work starts. The prices below are
-      where quotes usually begin.
+      Two small fixed-price offers for one decision or one application, and four larger projects.
+    </p>
+  </section>
+
+  <QuickOffers />
+
+  <section class="section" id="projects">
+    <h2>Larger projects</h2>
+    <p>
+      Every larger project starts with a free 30-minute call. After that I send a one-page quote
+      with a fixed price, so you know exactly what you will pay before any work starts. The prices
+      below are where quotes usually begin.
     </p>
     <OfferCards linkTo="anchor" />
   </section>

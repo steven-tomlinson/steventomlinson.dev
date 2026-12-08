@@ -1,15 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, offers } from '../data/site';
+import { site, offers, quickOffers } from '../data/site';
 ---
-<Base title="Contact" description="Book a free 30-minute call with Steven Tomlinson or ask for a quote.">
+<Base title="Contact" description="Request a fixed-price review or architecture sketch, book a free 30-minute call, or ask Steven Tomlinson for a quote.">
   <section class="section">
     <p class="kicker">Contact</p>
     <h1>Book a call.</h1>
     <p class="lede">
-      Tell me a little about your business and what you need. I reply within one business day with
-      a few times for a free 30-minute call. If you'd rather skip the call, ask for a quote and I'll
-      send one page with what I'd do and the price.
+      For larger projects, ask for a free 30-minute call or a written quote. For a fixed-price
+      review or sketch, tell me the one decision or problem you want to work through. Please don't
+      include credentials or confidential material. I reply within one business day.
     </p>
     {site.bookingUrl && (
       <p><a class="btn btn-primary" href={site.bookingUrl} rel="noopener">Pick a time on my calendar →</a></p>
@@ -24,7 +24,7 @@ import { site, offers } from '../data/site';
         <label>Company or project <input name="company" autocomplete="organization" /></label>
         <label>I'm interested in
           <select name="offer" id="offer">
-            {offers.map((o) => <option value={o.id}>{o.name} ({o.price.toLowerCase()})</option>)}
+            {[...quickOffers, ...offers].map((o) => <option value={o.id}>{o.name} ({o.price.toLowerCase()})</option>)}
             <option value="other">Something else</option>
           </select>
         </label>
@@ -34,6 +34,7 @@ import { site, offers } from '../data/site';
           <select name="type" id="type">
             <option value="call">A 30-minute call</option>
             <option value="proposal">A written quote</option>
+            <option value="scoped">A fixed-price review or architecture sketch</option>
           </select>
         </label>
         <label>When do you need it?
@@ -62,14 +63,15 @@ import { site, offers } from '../data/site';
       var offer = params.get('offer');
       var type = params.get('type');
       if (offer && form.offer.querySelector('option[value="' + CSS.escape(offer) + '"]')) form.offer.value = offer;
-      if (type === 'proposal') form.type.value = 'proposal';
+      if (type === 'proposal' || type === 'scoped') form.elements.type.value = type;
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!form.reportValidity()) return;
         var f = form.elements;
         var offerText = f.offer.options[f.offer.selectedIndex].text;
-        var kind = f.type.value === 'proposal' ? 'Quote request' : 'Call request';
+        var kind = f.type.value === 'scoped' ? 'Fixed-price request'
+          : f.type.value === 'proposal' ? 'Quote request' : 'Call request';
         var subject = kind + ': ' + offerText.replace(/ \(.*\)$/, '') + (f.company.value ? ' - ' + f.company.value : '');
         var body = [
           'Name: ' + f.name.value,
