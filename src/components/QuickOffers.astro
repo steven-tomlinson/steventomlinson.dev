@@ -1,0 +1,22 @@
+---
+import { quickOffers } from '../data/site';
+---
+<section class="section" id="quick-offers" aria-labelledby="quick-offers-title">
+  <h2 id="quick-offers-title">Start with one problem</h2>
+  <p>Have one decision to make or one thing to build? You don't need a full review of your business or its software. Tell me what you need. If it's a fit, I'll confirm the scope and send the invoice before we schedule.</p>
+  <div class="offer-grid">
+    {quickOffers.map((o) => (
+      <article class="card quick-offer" id={o.id}>
+        <h3>{o.name}</h3>
+        <p class="offer-price">{o.price} <span class="dur">· {o.duration}</span></p>
+        <p>{o.summary}</p>
+        <h4>What you get</h4>
+        <ul>{o.youGet.map((item) => <li>{item}</li>)}</ul>
+        {o.notIncluded && <p class="note"><strong>Not included:</strong> {o.notIncluded}</p>}
+        <a class="btn btn-primary" href={`/contact/?offer=${o.id}&type=scoped`}>
+          {o.id === 'software-second-opinion' ? 'Request a $195 review' : 'Request a $950 architecture sketch'}
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

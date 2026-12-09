@@ -57,7 +57,7 @@ export const profile = {
     },
     {
       q: 'What services does Steven Tomlinson offer, and what do they cost?',
-      a: 'Four fixed-scope services: a Software Health Check from $3,500, an AI Assistant Build from $12,000, a Blockchain Payments Integration from $8,000, and a Cut-the-Subscriptions Setup from $2,500. Each starts with a free 30-minute call and a one-page fixed-price quote.',
+      a: 'Two small fixed-price offers for one problem: a Software Second Opinion for $195 (a 60-minute session and a one-page recommendation on one software decision) and an Application Architecture Sketch for $950 (a high-level design for one application or workflow). And four larger fixed-scope projects: a Software Health Check from $3,500, an AI Assistant Build from $12,000, a Blockchain Payments Integration from $8,000, and a Cut-the-Subscriptions Setup from $2,500. Larger projects start with a free 30-minute call and a one-page fixed-price quote.',
     },
     {
       q: 'What does "local AI tools" mean?',
@@ -169,6 +169,33 @@ export const offers: Offer[] = [
       'Automatic backups and updates, so it keeps running without attention',
       'A one-page guide and a recorded walkthrough',
     ],
+  },
+];
+
+// Two small fixed-price offers (approved by Steven 2026-12-08): one decision or one
+// application/workflow, requested by form, not booked or paid automatically.
+export const quickOffers: Offer[] = [
+  {
+    id: 'software-second-opinion',
+    name: 'Software Second Opinion',
+    price: '$195 fixed',
+    priceValue: 195,
+    duration: '60-minute session',
+    summary: 'You have a software quote, a build plan, or a launch decision and want someone independent to look it over. Bring one document or a short walkthrough and one question you need answered.',
+    forWho: ['A business owner or team making one software decision'],
+    youGet: ['A 60-minute conversation', 'A one-page recommendation: what looks sound, what is missing, and what I would do next'],
+    notIncluded: 'Production access, a code audit, or implementation.',
+  },
+  {
+    id: 'application-architecture-sketch',
+    name: 'Application Architecture Sketch',
+    price: '$950 fixed',
+    priceValue: 950,
+    duration: 'One application or workflow',
+    summary: 'You know what one application or workflow needs to do, but you want a practical plan before anyone starts building. I work through that one problem with you and recommend a way to solve it.',
+    forWho: ['A team deciding how to build or improve one application or workflow'],
+    youGet: ['A kickoff call and a high-level diagram', 'A short proposal covering the main components, how they connect, tradeoffs, and what to build first'],
+    notIncluded: 'A detailed specification, prototype, code, or review of the rest of your systems.',
   },
 ];
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import OfferCards from '../components/OfferCards.astro';
+import QuickOffers from '../components/QuickOffers.astro';
 import { site, liveWork, profile } from '../data/site';
 import { getPosts } from '../data/posts';
 const latest = (await getPosts()).slice(0, 3);
@@ -53,9 +54,11 @@ const ld = [
     <img class="hero-photo" src="/steven-tomlinson-profile.jpeg" alt="Steven Tomlinson" width="460" height="460" />
   </section>
 
+  <QuickOffers />
+
   <section class="section">
     <h2>What I can do for you</h2>
-    <p>Four kinds of work, each with a set scope and a starting price. If your problem isn't on the list, <a href="/contact/">ask anyway</a>.</p>
+    <p>Four kinds of larger project, each with a set scope and a starting price. If your problem isn't on the list, <a href="/contact/">ask anyway</a>.</p>
     <OfferCards />
   </section>
 
@@ -77,7 +80,7 @@ const ld = [
   </section>
 
   <section class="section">
-    <h2>How working with me goes</h2>
+    <h2>How a larger project goes</h2>
     <ol class="steps">
       <li><strong>A free call</strong>30 minutes. You explain the problem. I tell you honestly whether I can help.</li>
       <li><strong>A written quote</strong>Within two business days you get one page: what I'll do, when, and the fixed price.</li>
