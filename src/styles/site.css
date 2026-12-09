@@ -180,3 +180,10 @@ th { background: var(--surface); color: var(--ink); }
 .quick-offer h4 { margin: 0.6rem 0 0.2rem; font-size: 1rem; }
 .quick-offer ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
 .quick-offer .btn { margin-top: auto; align-self: flex-start; }
+
+/* Contact form: honeypot field, status line and thank-you panel. */
+.form[hidden], .form-status[hidden], .form-done[hidden] { display: none; }
+.form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { color: var(--muted); margin: 0; }
+.form-done { max-width: 40rem; margin-top: 1.5rem; padding: 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.form-done h2 { margin-top: 0; }
