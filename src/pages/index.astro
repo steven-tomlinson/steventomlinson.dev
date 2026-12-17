@@ -88,8 +88,16 @@ const ld = [
       Pulso is part of the Pakana family of products and{' '}
       {pulso.live
         ? <>is available now at <a href={pulso.url} rel="noopener">pulso.pakana.net</a>.</>
-        : <>will be available at pulso.pakana.net. Want to be one of the first businesses to try it? <a href="/contact/">Tell me about your office</a>.</>}
+        : <>will be available at pulso.pakana.net.</>}
     </p>
+    <p>
+      <strong>Founding offer:</strong> the first {pulso.founding.spots} businesses pay{' '}
+      {pulso.founding.setup} for setup and {pulso.founding.monthly} to keep it running.
+    </p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="/contact/">Book a setup call</a>
+      <a class="btn btn-ghost" href="/pulso/">See the founding offer</a>
+    </div>
   </section>
 
   <section class="section">

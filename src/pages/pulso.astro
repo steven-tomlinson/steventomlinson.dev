@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, pulso } from '../data/site';
+const f = pulso.founding;
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Pulso founding setup',
+    description: pulso.what,
+    provider: { '@type': 'Organization', name: f.seller, founder: { '@type': 'Person', name: site.name, url: site.url } },
+    areaServed: 'US',
+    offers: [
+      { '@type': 'Offer', name: 'Setup', price: f.setupValue, priceCurrency: 'USD', url: `${site.url}/pulso/` },
+      {
+        '@type': 'Offer',
+        name: 'Care plan',
+        priceCurrency: 'USD',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: f.monthlyValue, priceCurrency: 'USD', unitCode: 'MON' },
+        url: `${site.url}/pulso/`,
+      },
+    ],
+  },
+];
+---
+<Base title="Pulso founding offer" description={`Pulso is an office helper that runs on a computer in your own office. Founding offer for the first ${f.spots} businesses: ${f.setup} setup and ${f.monthly}.`} jsonLd={ld}>
+  <section class="section prose">
+    <p class="kicker">{pulso.live ? 'Available now' : 'Coming soon'} · Founding offer</p>
+    <h1>Pulso: an office helper for the first {f.spots} businesses</h1>
+    <p class="lede">{pulso.what}</p>
+    <p>
+      Your email, files and customer details stay on that computer, in your office. Nothing is
+      sent or paid without your OK. Pulso is part of the Pakana family of products and{' '}
+      {pulso.live
+        ? <>is available at <a href={pulso.url} rel="noopener">pulso.pakana.net</a>.</>
+        : <>will be available at pulso.pakana.net.</>}
+    </p>
+
+    <h2>The founding offer</h2>
+    <ul>
+      <li><strong>{f.setup} setup.</strong> I install Pulso on your computer, connect it to your email and accounts, and show you how to use it.</li>
+      <li><strong>{f.monthly} care plan.</strong> I keep it updated and working, and fix it if something goes wrong.</li>
+      <li><strong>Only for the first {f.spots} businesses.</strong></li>
+    </ul>
+
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>A setup call.</strong> We talk about your office and the work you want off your plate, and check that Pulso is a good fit.</li>
+      <li><strong>A deposit.</strong> If you want to go ahead, you pay half the setup fee up front, by card or bank transfer through Stripe.</li>
+      <li><strong>Setup.</strong> I set Pulso up on your computer and walk you through it. The other half is due then.</li>
+      <li><strong>Care plan.</strong> The monthly plan starts once Pulso is running for you.</li>
+    </ol>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li>The computer is not included. Pulso needs a reasonably powerful PC, and on the setup call I will tell you which one to buy or whether yours will do.</li>
+      <li>Some online services Pulso posts to charge their own small fees. You pay those to them directly.</li>
+      <li>Pulso is sold by {f.seller}.</li>
+    </ul>
+
+    <p class="contact-row">
+      <a class="btn btn-primary" href="/contact/">Book a setup call</a>
+      <a class="btn btn-ghost" href="/services/">See my other services</a>
+    </p>
+  </section>
+</Base>

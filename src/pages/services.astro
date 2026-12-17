@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import OfferCards from '../components/OfferCards.astro';
 import QuickOffers from '../components/QuickOffers.astro';
-import { offers, quickOffers, site } from '../data/site';
+import { offers, quickOffers, site, pulso } from '../data/site';
 // The two small offers have exact prices; the larger projects show where quotes begin.
 const quickServices = quickOffers.map((o) => ({
   '@context': 'https://schema.org',
@@ -37,6 +37,17 @@ const services = offers.map((o) => ({
   </section>
 
   <QuickOffers />
+
+  <section class="section">
+    <p class="kicker">New product</p>
+    <h2>Pulso, the office helper</h2>
+    <p>
+      If you would rather have a ready-made helper than a custom build, Pulso does the everyday
+      office work on a computer in your office. The first {pulso.founding.spots} businesses get it
+      for {pulso.founding.setup} setup and {pulso.founding.monthly}.{' '}
+      <a href="/pulso/">See the founding offer</a>.
+    </p>
+  </section>
 
   <section class="section" id="projects">
     <h2>Larger projects</h2>

@@ -218,6 +218,16 @@ export const pulso = {
   url: 'https://pulso.pakana.net',
   live: false,
   what: 'An office helper that runs on a small computer in your own office. It sorts your email and drafts replies, checks invoices and bills, and drafts your weekly posts. It asks you before it sends or pays anything, and it learns from your corrections, so it gets better every week.',
+  // Founding offer (Steven chose it 2026-12-17; logged in section 3 of the shared page).
+  // No online deposit link yet: the deposit is requested after the setup call.
+  founding: {
+    spots: 'five',
+    setup: '$2,500',
+    setupValue: 2500,
+    monthly: '$200 a month',
+    monthlyValue: 200,
+    seller: 'Firm Solutions LLC',
+  },
 };
 
 export const liveWork: { name: string; url: string; what: string; more?: string }[] = [
