@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { oficio } from '../../data/site';
+const f = oficio.founding;
+const updated = 'December 17, 2026';
+---
+<Base title="Oficio terms" description="The terms for buying and using Oficio, the office helper that runs on your own PC.">
+  <section class="section prose">
+    <p class="kicker">Oficio</p>
+    <h1>Terms</h1>
+    <p>Last updated {updated}.</p>
+
+    <h2>Who sells Oficio</h2>
+    <p>Oficio is sold by {f.seller}. In these terms, "we" means {f.seller} and "you" means the business that buys Oficio.</p>
+
+    <h2>What you get</h2>
+    <ul>
+      <li><strong>Setup ({f.setup} under the founding offer).</strong> We install Oficio on your PC, connect the accounts you choose, and show you how to use it.</li>
+      <li><strong>Care plan ({f.monthly} under the founding offer).</strong> We keep Oficio updated and working, and fix it if something goes wrong. The plan starts once Oficio is running for you.</li>
+      <li><strong>A licence for your business.</strong> You may use Oficio in your own business. You may not resell it or copy it for other businesses.</li>
+    </ul>
+
+    <h2>Paying</h2>
+    <ul>
+      <li>After a setup call, you pay half the setup fee as a deposit, by card or bank transfer through Stripe. The other half is due when setup is done.</li>
+      <li>The care plan is billed monthly.</li>
+      <li>The PC is not included. You buy it yourself.</li>
+      <li>Some online services charge their own fees, for example to post on X. You pay those to them directly.</li>
+    </ul>
+
+    <h2>Your part</h2>
+    <ul>
+      <li>Oficio asks you before it sends, posts or pays anything. You are responsible for what you approve.</li>
+      <li>You keep the accounts you connect in your own name and follow the rules of those services.</li>
+      <li>Your information stays on your PC. See the <a href="/oficio/privacy/">privacy policy</a>.</li>
+    </ul>
+
+    <h2>Stopping</h2>
+    <p>
+      You can end the care plan at any time by telling us. Oficio keeps working on your PC, but it
+      will no longer receive updates or fixes from us.
+    </p>
+
+    <h2>Limits</h2>
+    <p>
+      Oficio is a helper. It drafts and suggests, and it can make mistakes, so check its work
+      before you approve it. We are not responsible for losses from actions you approved. Our total
+      responsibility to you is limited to what you paid us in the twelve months before the problem.
+    </p>
+
+    <h2>Questions</h2>
+    <p>Ask through the <a href="/contact/">contact page</a>.</p>
+  </section>
+</Base>

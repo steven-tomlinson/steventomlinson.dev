@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { oficio } from '../../data/site';
+const updated = 'December 17, 2026';
+---
+<Base title="Oficio privacy policy" description="How Oficio, the office helper that runs on your own PC, handles your information and your Google account data.">
+  <section class="section prose">
+    <p class="kicker">Oficio</p>
+    <h1>Privacy policy</h1>
+    <p>Last updated {updated}.</p>
+
+    <p>
+      Oficio is an office helper that runs on a PC in your own office. It is sold by{' '}
+      {oficio.founding.seller}. This page explains what information Oficio uses, where it is kept,
+      and how to stop it.
+    </p>
+
+    <h2>Where your information lives</h2>
+    <p>
+      Oficio runs on your own PC. Your email, files, drafts and settings are kept on that PC.
+      Neither {oficio.founding.seller} nor Steven Tomlinson runs a server that collects them.
+    </p>
+    <p>
+      Oficio does most of its work with AI that runs on your PC. If you allow it to use an outside
+      AI service for a harder task, only the text of that task is sent to that service, under that
+      service's own terms. Information from your Google account is never sent this way.
+    </p>
+
+    <h2>Your Google account</h2>
+    <p>If you connect a Google account to Oficio, it is used for two things only:</p>
+    <ul>
+      <li>uploading your own videos to your own YouTube channel, when you approve each one, and</li>
+      <li>reading your channel's name, so Oficio can show you which channel is connected.</li>
+    </ul>
+    <p>
+      Oficio does not read, store or use any other information from your Google account. The
+      sign-in key Google gives Oficio stays on your PC. Information from your Google account is
+      not sent to {oficio.founding.seller}, to Steven Tomlinson or to anyone else, and it is not
+      sold, shared or used for advertising.
+    </p>
+    <p>
+      Oficio's use and transfer of information received from Google APIs follows the{' '}
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+      including its Limited Use requirements.
+    </p>
+
+    <h2>Other accounts you connect</h2>
+    <p>
+      If you connect other accounts, such as LinkedIn or X, it works the same way: the sign-in key
+      stays on your PC, and Oficio only posts what you have approved.
+    </p>
+
+    <h2>How to disconnect</h2>
+    <p>
+      You can disconnect an account at any time in Oficio's Settings. You can also remove
+      Oficio's access to your Google account at{' '}
+      <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+    <h2>Questions</h2>
+    <p>Ask through the <a href="/contact/">contact page</a>.</p>
+  </section>
+</Base>
