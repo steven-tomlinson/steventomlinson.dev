@@ -209,6 +209,17 @@ export const network: { name: string; url: string; what: string }[] = [
   { name: 'store.lumenals.com', url: 'https://store.lumenals.com/', what: 'Self-hosted store platform demo' },
 ];
 
+// Pulso, the office helper (Steven named it 2026-12-16). It will be published at
+// pulso.pakana.net as part of the Pakana family. Until that site is up, the home page
+// shows it as "coming soon" with no link. On launch day, set `live` to true and the
+// name becomes a link to the site. No prices until Steven sets them.
+export const pulso = {
+  name: 'Pulso',
+  url: 'https://pulso.pakana.net',
+  live: false,
+  what: 'An office helper that runs on a small computer in your own office. It sorts your email and drafts replies, checks invoices and bills, and drafts your weekly posts. It asks you before it sends or pays anything, and it learns from your corrections, so it gets better every week.',
+};
+
 export const liveWork: { name: string; url: string; what: string; more?: string }[] = [
   { name: 'Pakana', url: 'https://pakana.net', what: 'Construction payments and lien waivers for Clark County, Nevada, where the software never holds the money (in testing)', more: '/pakana/' },
   { name: 'Wash.Vegas', url: 'https://wash.vegas', what: 'A Las Vegas marketplace for car detailing, solar panel cleaning and housekeeping' },
