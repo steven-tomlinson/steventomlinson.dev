@@ -209,13 +209,13 @@ export const network: { name: string; url: string; what: string }[] = [
   { name: 'store.lumenals.com', url: 'https://store.lumenals.com/', what: 'Self-hosted store platform demo' },
 ];
 
-// Pulso, the office helper (Steven named it 2026-12-16). It will be published at
-// pulso.pakana.net as part of the Pakana family. Until that site is up, the home page
+// Oficio, the office helper (renamed from Pulso by Steven 2026-12-17). It will be published at
+// oficio.pakana.net as part of the Pakana family. Until that site is up, the home page
 // shows it as "coming soon" with no link. On launch day, set `live` to true and the
 // name becomes a link to the site. No prices until Steven sets them.
-export const pulso = {
-  name: 'Pulso',
-  url: 'https://pulso.pakana.net',
+export const oficio = {
+  name: 'Oficio',
+  url: 'https://oficio.pakana.net',
   live: false,
   what: 'An office helper that runs on a small computer in your own office. It sorts your email and drafts replies, checks invoices and bills, and drafts your weekly posts. It asks you before it sends or pays anything, and it learns from your corrections, so it gets better every week.',
   // Founding offer (Steven chose it 2026-12-17; logged in section 3 of the shared page).

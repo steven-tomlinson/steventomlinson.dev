@@ -8,5 +8,7 @@ export default defineConfig({
   // Old Jekyll .html URLs are static redirect files in public/.
   redirects: {
     '/Full-Resume': '/resume/',
+    // Product renamed from Pulso to Oficio (2026-12-17); posts already link to /pulso/.
+    '/pulso': '/oficio/',
   },
 });
