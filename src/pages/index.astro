@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import OfferCards from '../components/OfferCards.astro';
 import QuickOffers from '../components/QuickOffers.astro';
-import { site, liveWork, profile, pulso } from '../data/site';
+import { site, liveWork, profile, oficio } from '../data/site';
 import { getPosts } from '../data/posts';
 const latest = (await getPosts()).slice(0, 3);
 const ld = [
@@ -80,23 +80,23 @@ const ld = [
   </section>
 
   <section class="section">
-    <p class="kicker">{pulso.live ? 'New' : 'Coming soon'}</p>
-    <h2>Pulso: an office helper that works for you, not the other way round</h2>
-    <p>{pulso.what}</p>
+    <p class="kicker">{oficio.live ? 'New' : 'Coming soon'}</p>
+    <h2>Oficio: an office helper that works for you, not the other way round</h2>
+    <p>{oficio.what}</p>
     <p>
       Your email, files and customer details stay on that computer, in your office.
-      Pulso is part of the Pakana family of products and{' '}
-      {pulso.live
-        ? <>is available now at <a href={pulso.url} rel="noopener">pulso.pakana.net</a>.</>
-        : <>will be available at pulso.pakana.net.</>}
+      Oficio is part of the Pakana family of products and{' '}
+      {oficio.live
+        ? <>is available now at <a href={oficio.url} rel="noopener">oficio.pakana.net</a>.</>
+        : <>will be available at oficio.pakana.net.</>}
     </p>
     <p>
-      <strong>Founding offer:</strong> the first {pulso.founding.spots} businesses pay{' '}
-      {pulso.founding.setup} for setup and {pulso.founding.monthly} to keep it running.
+      <strong>Founding offer:</strong> the first {oficio.founding.spots} businesses pay{' '}
+      {oficio.founding.setup} for setup and {oficio.founding.monthly} to keep it running.
     </p>
     <div class="contact-row">
       <a class="btn btn-primary" href="/contact/">Book a setup call</a>
-      <a class="btn btn-ghost" href="/pulso/">See the founding offer</a>
+      <a class="btn btn-ghost" href="/oficio/">See the founding offer</a>
     </div>
   </section>
 
