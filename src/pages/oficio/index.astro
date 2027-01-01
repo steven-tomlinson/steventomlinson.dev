@@ -11,7 +11,7 @@ const ld = [
     provider: { '@type': 'Organization', name: f.seller, founder: { '@type': 'Person', name: site.name, url: site.url } },
     areaServed: 'US',
     offers: [
-      { '@type': 'Offer', name: 'Setup', price: f.setupValue, priceCurrency: 'USD', url: `${site.url}/oficio/` },
+      { '@type': 'Offer', name: 'Setup, first month included', price: f.setupValue, priceCurrency: 'USD', url: `${site.url}/oficio/` },
       {
         '@type': 'Offer',
         name: 'Care plan',
@@ -23,7 +23,7 @@ const ld = [
   },
 ];
 ---
-<Base title="Oficio founding offer" description={`Oficio is an office helper that runs on a computer in your own office. Founding offer for the first ${f.spots} businesses: ${f.setup} setup and ${f.monthly}.`} jsonLd={ld}>
+<Base title="Oficio founding offer" description={`Oficio is an office helper that runs on a computer in your own office. Founding offer for the first ${f.spots} businesses: ${f.setup} setup with the first month included, then ${f.monthly}, on your own computer.`} jsonLd={ld}>
   <section class="section prose">
     <p class="kicker">{oficio.live ? 'Available now' : 'Coming soon'} · Founding offer</p>
     <h1>Oficio: an office helper for the first {f.spots} businesses</h1>
@@ -38,8 +38,9 @@ const ld = [
 
     <h2>The founding offer</h2>
     <ul>
-      <li><strong>{f.setup} setup.</strong> I install Oficio on your computer, connect it to your email and accounts, and show you how to use it.</li>
-      <li><strong>{f.monthly} care plan.</strong> I keep it updated and working, and fix it if something goes wrong.</li>
+      <li><strong>{f.setup} setup.</strong> I install Oficio on your computer, connect it to your email and accounts, and show you how to use it. Your first month is included.</li>
+      <li><strong>{f.monthly} care plan.</strong> I keep it updated and working, and fix it if something goes wrong. You pay from the second month.</li>
+      <li><strong>You provide the computer.</strong> This price is for one that meets the <a href="#requirements">minimum requirements</a>.</li>
       <li><strong>Only for the first {f.spots} businesses.</strong></li>
     </ul>
 
@@ -48,12 +49,21 @@ const ld = [
       <li><strong>A setup call.</strong> We talk about your office and the work you want off your plate, and check that Oficio is a good fit.</li>
       <li><strong>A deposit.</strong> If you want to go ahead, you pay half the setup fee up front, by card or bank transfer through Stripe.</li>
       <li><strong>Setup.</strong> I set Oficio up on your computer and walk you through it. The other half is due then.</li>
-      <li><strong>Care plan.</strong> The monthly plan starts once Oficio is running for you.</li>
+      <li><strong>Care plan.</strong> The first month starts once Oficio is running for you, and it is included. After that it is {f.monthly}.</li>
     </ol>
+
+    <h2 id="requirements">Minimum requirements</h2>
+    <ul>
+      <li>Windows 10 or 11, 64-bit.</li>
+      <li>16 GB of memory.</li>
+      <li>An NVIDIA graphics card with at least 6 GB of its own memory and a current driver. I haven't tested the RTX 50 series yet, so ask me before you buy one.</li>
+      <li>30 GB of free disk space.</li>
+    </ul>
+    <p>Oficio works while the computer is on and you are signed in to Windows.</p>
 
     <h2>Good to know</h2>
     <ul>
-      <li>The computer is not included. Oficio needs a reasonably powerful PC, and on the setup call I will tell you which one to buy or whether yours will do.</li>
+      <li>The computer is not included, and neither is building or setting one up. On the setup call I will tell you which one to buy or whether yours will do.</li>
       <li>Some online services Oficio posts to charge their own small fees. You pay those to them directly.</li>
       <li>Oficio is sold by {f.seller}. Read the <a href="/oficio/terms/">terms</a> and the <a href="/oficio/privacy/">privacy policy</a>.</li>
     </ul>

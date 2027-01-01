@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { oficio } from '../../data/site';
 const f = oficio.founding;
-const updated = 'December 17, 2026';
+const updated = 'December 31, 2026';
 ---
 <Base title="Oficio terms" description="The terms for buying and using Oficio, the office helper that runs on your own PC.">
   <section class="section prose">
@@ -15,16 +15,16 @@ const updated = 'December 17, 2026';
 
     <h2>What you get</h2>
     <ul>
-      <li><strong>Setup ({f.setup} under the founding offer).</strong> We install Oficio on your PC, connect the accounts you choose, and show you how to use it.</li>
-      <li><strong>Care plan ({f.monthly} under the founding offer).</strong> We keep Oficio updated and working, and fix it if something goes wrong. The plan starts once Oficio is running for you.</li>
+      <li><strong>Setup ({f.setup} under the founding offer).</strong> We install Oficio on your PC, connect the accounts you choose, and show you how to use it. The first month of the care plan is included.</li>
+      <li><strong>Care plan ({f.monthly} under the founding offer).</strong> We keep Oficio updated and working, and fix it if something goes wrong. The plan starts once Oficio is running for you. The first month is included in the setup fee, and the monthly fee starts after that.</li>
       <li><strong>A licence for your business.</strong> You may use Oficio in your own business. You may not resell it or copy it for other businesses.</li>
     </ul>
 
     <h2>Paying</h2>
     <ul>
       <li>After a setup call, you pay half the setup fee as a deposit, by card or bank transfer through Stripe. The other half is due when setup is done.</li>
-      <li>The care plan is billed monthly.</li>
-      <li>The PC is not included. You buy it yourself.</li>
+      <li>The care plan is billed monthly, from the second month.</li>
+      <li>The PC is not included. You provide one that meets the <a href="/oficio/#requirements">minimum requirements</a>. These prices do not cover building or setting up a PC or server for you.</li>
       <li>Some online services charge their own fees, for example to post on X. You pay those to them directly.</li>
     </ul>
 

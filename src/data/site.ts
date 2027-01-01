@@ -212,20 +212,21 @@ export const network: { name: string; url: string; what: string }[] = [
 // Oficio, the office helper (renamed from Pulso by Steven 2026-12-17). It will be published at
 // oficio.pakana.net as part of the Pakana family. Until that site is up, the home page
 // shows it as "coming soon" with no link. On launch day, set `live` to true and the
-// name becomes a link to the site. No prices until Steven sets them.
+// name becomes a link to the site.
 export const oficio = {
   name: 'Oficio',
   url: 'https://oficio.pakana.net',
   live: false,
   what: 'An office helper that runs on a small computer in your own office. It sorts your email and drafts replies, checks invoices and bills, and drafts your weekly posts. It asks you before it sends or pays anything, and it learns from your corrections, so it gets better every week.',
-  // Founding offer (Steven chose it 2026-12-17; logged in section 3 of the shared page).
+  // Founding offer. Price set by Steven 2026-12-31: $99 setup with the first month included, then $20 a
+  // month, on a computer the customer provides (logged in section 3 of the shared page).
   // No online deposit link yet: the deposit is requested after the setup call.
   founding: {
     spots: 'five',
-    setup: '$2,500',
-    setupValue: 2500,
-    monthly: '$200 a month',
-    monthlyValue: 200,
+    setup: '$99',
+    setupValue: 99,
+    monthly: '$20 a month',
+    monthlyValue: 20,
     seller: 'Firm Solutions LLC',
   },
 };
