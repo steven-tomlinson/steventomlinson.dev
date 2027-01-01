@@ -220,7 +220,8 @@ export const oficio = {
   what: 'An office helper that runs on a small computer in your own office. It sorts your email and drafts replies, checks invoices and bills, and drafts your weekly posts. It asks you before it sends or pays anything, and it learns from your corrections, so it gets better every week.',
   // Founding offer. Price set by Steven 2026-12-31: $99 setup with the first month included, then $20 a
   // month, on a computer the customer provides (logged in section 3 of the shared page).
-  // No online deposit link yet: the deposit is requested after the setup call.
+  // The setup fee is paid in full up front, for the first five businesses (Steven, 2026-12-31).
+  // No online payment link yet: payment is requested after the setup call.
   founding: {
     spots: 'five',
     setup: '$99',
